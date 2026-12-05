@@ -1,0 +1,61 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/diensten/administratieve-services",
+      "destination": "/administratieve-services",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/salaris-en-personeelsadministratie",
+      "destination": "/salaris-en-personeelsadministratie",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/belastingaangiften",
+      "destination": "/belastingaangiften",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/jaarrekeningen",
+      "destination": "/jaarrekeningen",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/interim-professionals",
+      "destination": "/interim-professionals",
+      "permanent": true
+    },
+    {
+      "source": "/diensten/accountancy",
+      "destination": "/accountancy",
+      "permanent": true
+    },
+    {
+      "source": "/vacatures/vacature-ervaren-boekhouder-30-40-uur",
+      "destination": "/vacatures",
+      "permanent": true
+    },
+    {
+      "source": "/vestigingen",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/links",
+      "destination": "/infowijzer",
+      "permanent": true
+    },
+    {
+      "source": "/nieuws",
+      "destination": "/infowijzer",
+      "permanent": true
+    },
+    {
+      "source": "/bedankt",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ]
+}

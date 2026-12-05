@@ -1,0 +1,186 @@
+{
+ "cleanUrls": true,
+ "trailingSlash": false,
+ "redirects": [
+  {
+   "source": "/welkom",
+   "destination": "/over-ons",
+   "permanent": true
+  },
+  {
+   "source": "/historie",
+   "destination": "/over-ons",
+   "permanent": true
+  },
+  {
+   "source": "/interieurstylist-veerle-van-der-maazen",
+   "destination": "/over-ons",
+   "permanent": true
+  },
+  {
+   "source": "/meesterschilder-sjef-van-der-maazen",
+   "destination": "/over-ons",
+   "permanent": true
+  },
+  {
+   "source": "/wat-we-doen/interieuradvies",
+   "destination": "/interieur",
+   "permanent": true
+  },
+  {
+   "source": "/wat-we-doen/ontwerpvormen",
+   "destination": "/interieur",
+   "permanent": true
+  },
+  {
+   "source": "/werkwijze-2",
+   "destination": "/interieur",
+   "permanent": true
+  },
+  {
+   "source": "/keukenontwerp-op-maat",
+   "destination": "/interieur",
+   "permanent": true
+  },
+  {
+   "source": "/wat-we-doen/styling",
+   "destination": "/styling",
+   "permanent": true
+  },
+  {
+   "source": "/wat-we-doen/schilderwerken",
+   "destination": "/schilderwerk",
+   "permanent": true
+  },
+  {
+   "source": "/wat-we-doen/behangwerken",
+   "destination": "/schilderwerk",
+   "permanent": true
+  },
+  {
+   "source": "/horeca-interieur-ontwerp",
+   "destination": "/zakelijk",
+   "permanent": true
+  },
+  {
+   "source": "/ontwerp-bedrijfskantines-op-maat",
+   "destination": "/zakelijk",
+   "permanent": true
+  },
+  {
+   "source": "/interieurstylist-rosmalen",
+   "destination": "/interieurstylist-den-bosch",
+   "permanent": true
+  },
+  {
+   "source": "/interieurstylist-nuland",
+   "destination": "/interieurstylist-den-bosch",
+   "permanent": true
+  },
+  {
+   "source": "/interieurstylist-berghem",
+   "destination": "/interieurstylist-oss",
+   "permanent": true
+  },
+  {
+   "source": "/interieur-advies-geffen",
+   "destination": "/interieurstylist-oss",
+   "permanent": true
+  },
+  {
+   "source": "/kleuradvies-den-bosch",
+   "destination": "/interieur",
+   "permanent": true
+  },
+  {
+   "source": "/kleuradvies-oss",
+   "destination": "/interieur",
+   "permanent": true
+  },
+  {
+   "source": "/schilderwerken-lith",
+   "destination": "/schilderwerk",
+   "permanent": true
+  },
+  {
+   "source": "/schilderwerken-oss",
+   "destination": "/schilderwerk",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonhuis-eindhoven",
+   "destination": "/project-woonhuis-eindhoven",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonboerderij-deurne",
+   "destination": "/project-woonboerderij-deurne",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/villa-oss",
+   "destination": "/project-villa-oss",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/restaurant-sud-oisterwijk",
+   "destination": "/project-restaurant-sud-oisterwijk",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonboerderij-oijen",
+   "destination": "/project-woonboerderij-oijen",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonhuis-oss-2",
+   "destination": "/project-woonhuis-oss-2",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/restaurant-waalwijk",
+   "destination": "/project-restaurant-waalwijk",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonhuis-oss",
+   "destination": "/project-woonhuis-oss",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonhuis-nienke-fitters",
+   "destination": "/project-woonhuis-nienke-fitters",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/bedrijfskantine-oss",
+   "destination": "/project-bedrijfskantine-oss",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/dijkhuis-lith",
+   "destination": "/project-dijkhuis-lith",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonboerderij-hernen",
+   "destination": "/project-woonboerderij-hernen",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/huidkliniek-skinfluence-oisterwijk",
+   "destination": "/project-huidkliniek-skinfluence-oisterwijk",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/woonhuis-berghem",
+   "destination": "/project-woonhuis-berghem",
+   "permanent": true
+  },
+  {
+   "source": "/projecten/suite-berghem",
+   "destination": "/project-suite-berghem",
+   "permanent": true
+  }
+ ]
+}

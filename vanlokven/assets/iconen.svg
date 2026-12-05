@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- Eigen set Van Lokven Tuinen: lijndikte 1,7 op 24, ronde uiteinden. Vormen op basis van Lucide (MIT), tuinbegrippen zelf getekend. -->
+  <symbol id="i-pijl" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-pijl-links" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-telefoon" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.8 16.8 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.9L3.6 20.4l4.1-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9.2 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c.4.9 1.3 1.8 2.3 2.3l.6-.5c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.6c0 .4-.2.7-.5.9-.6.4-1.4.5-2.2.2a8.3 8.3 0 0 1-4.5-4.5c-.3-.8-.3-1.6.1-2.2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-klok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-ster" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M9 17h12"/></symbol>
+  <symbol id="i-sluit" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-extern" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 8.5V6.8c0-.8.5-1.3 1.3-1.3H17V2.5h-2.6C11.9 2.5 11 4.2 11 6.3v2.2H8.5V12H11v9.5h3V12h2.6l.4-3.5z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M3.5 8.2c.2-1.6 1.2-2.5 2.8-2.6C8.4 5.4 10.2 5.3 12 5.3s3.6.1 5.7.3c1.6.1 2.6 1 2.8 2.6.2 1.3.2 2.5.2 3.8s0 2.5-.2 3.8c-.2 1.6-1.2 2.5-2.8 2.6-2.1.2-3.9.3-5.7.3s-3.6-.1-5.7-.3c-1.6-.1-2.6-1-2.8-2.6-.2-1.3-.2-2.5-.2-3.8s0-2.5.2-3.8z"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
+  <symbol id="i-geluid" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <!-- merkteken voor bullets: het boompje uit het logo, vereenvoudigd -->
+  <symbol id="i-boom" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c-2.5 0-5-2-5-5 0-1.5 1-3 2.5-3.5C10 3 11 2.5 12 2.5s2 .5 2.5 2C16 5 17 6.5 17 8c0 3-2.5 5-5 5z"/><path d="M9 9c1 .6 2 .8 3 .8s2-.2 3-.8"/></symbol>
+  <symbol id="i-blad" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 19.5 4.5 19 14 14 19 5 19z"/><path d="M5 19c3-4 6-7 10-10"/></symbol>
+  <!-- schep: grondwerk en aanleg -->
+  <symbol id="i-schep" viewBox="0 0 24 24"><path d="M14 3 9 8M9 8l3 3M11.5 10.5 5 17a2.5 2.5 0 0 0 3.5 3.5L15 14"/><path d="M12 3.5 20.5 12l-3 3L9 6.5z"/></symbol>
+  <!-- kalender met vinkje: afspraak is afspraak -->
+  <symbol id="i-afspraak" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m8.5 15 2.3 2.3L15.5 12.5"/></symbol>
+  <!-- twee mensen: het team -->
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2c2.8.3 5 2.7 5 5.8"/></symbol>
+  <!-- document met zegel: offerte en garantie -->
+  <symbol id="i-garantie" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5v4h4"/><circle cx="11" cy="14" r="2.6"/><path d="m9.5 16 .3 4 1.2-.9 1.2.9.3-4"/></symbol>
+  <!-- tegels: sierbestrating -->
+  <symbol id="i-tegel" viewBox="0 0 24 24"><path d="M3.5 3.5h17v17h-17z"/><path d="M3.5 12h17M12 3.5v17"/></symbol>
+  <!-- plank met schroef: houtwerk -->
+  <symbol id="i-hout" viewBox="0 0 24 24"><path d="M3.5 7.5h17v9h-17z"/><path d="M3.5 12h17"/><circle cx="7" cy="9.8" r=".9"/><circle cx="17" cy="14.2" r=".9"/><path d="M11 7.5c1.5 1.4 1.5 3.1 0 4.5"/></symbol>
+  <!-- grassprieten: gazon en kunstgras -->
+  <symbol id="i-gras" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M6 20c0-4 .5-7 2-10M10 20c0-5 1-8 3-11M14 20c0-4 1.5-7 4-9M8.5 20c-1.5-3-3-4.5-5-5"/></symbol>
+  <!-- snoeischaar: onderhoud -->
+  <symbol id="i-snoei" viewBox="0 0 24 24"><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="18" r="2.5"/><path d="m8.8 16.2 8-11.7M15.2 16.2l-8-11.7"/></symbol>
+  <!-- potlood op papier: ontwerp -->
+  <symbol id="i-ontwerp" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="m5 16 10.5-10.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m13.5 7.5 3 3"/></symbol>
+  <!-- stapsteen -->
+  <symbol id="i-steen" viewBox="0 0 24 24"><path d="M4 12c0-4 3.5-7 8-7s8 3 8 7-3.5 7-8 7-8-3-8-7z"/></symbol>
+  <symbol id="i-vink" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.6-6 10.5a6 6 0 0 0 12 0c0-3.9-6-10.5-6-10.5z"/></symbol>
+  <symbol id="i-aanhaling" viewBox="0 0 24 24"><path d="M5 17c0-4 2-7.5 6-9.5M13 17c0-4 2-7.5 6-9.5"/><path d="M5 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0zM13 17a2.5 2.5 0 1 0 5 0 2.5 2.5 0 0 0-5 0z"/></symbol>
+</svg>

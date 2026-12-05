@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/tarieven/:slug",
+      "destination": "/interieuradvies#:slug",
+      "permanent": true
+    },
+    {
+      "source": "/algemene-voorwaarden",
+      "destination": "/assets/docs/Algemene-Voorwaarden-Studiofien.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-en-cookieverklaring",
+      "destination": "/privacy",
+      "permanent": true
+    }
+  ]
+}

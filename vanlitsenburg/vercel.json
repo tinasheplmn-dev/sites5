@@ -1,0 +1,86 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/services/gratis-dakinspectie",
+      "destination": "/dakinspectie",
+      "permanent": true
+    },
+    {
+      "source": "/services/daklekkage",
+      "destination": "/daklekkage",
+      "permanent": true
+    },
+    {
+      "source": "/services/dakonderhoud",
+      "destination": "/dakonderhoud",
+      "permanent": true
+    },
+    {
+      "source": "/services/dakrenovatie",
+      "destination": "/dakrenovatie",
+      "permanent": true
+    },
+    {
+      "source": "/services/vogelwering",
+      "destination": "/vogelwering",
+      "permanent": true
+    },
+    {
+      "source": "/services/schoorsteenreparatie",
+      "destination": "/schoorsteen",
+      "permanent": true
+    },
+    {
+      "source": "/recensies",
+      "destination": "/reviews",
+      "permanent": true
+    },
+    {
+      "source": "/diensten",
+      "destination": "/dakinspectie",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/dakinspectie",
+      "permanent": true
+    },
+    {
+      "source": "/dakinspectie-in-den-bosch",
+      "destination": "/dakdekker-den-bosch",
+      "permanent": true
+    },
+    {
+      "source": "/dakdekker-in-breda",
+      "destination": "/dakdekker-breda",
+      "permanent": true
+    },
+    {
+      "source": "/dakdekker-in-tilburg",
+      "destination": "/dakdekker-tilburg",
+      "permanent": true
+    },
+    {
+      "source": "/dakdekker-in-eindhoven",
+      "destination": "/dakdekker-eindhoven",
+      "permanent": true
+    },
+    {
+      "source": "/dakdekker-in-utrecht",
+      "destination": "/dakdekker-utrecht",
+      "permanent": true
+    },
+    {
+      "source": "/dakdekker-in-nijmegen",
+      "destination": "/dakdekker-nijmegen",
+      "permanent": true
+    },
+    {
+      "source": "/dakdekker-in-roosendaal",
+      "destination": "/dakdekker-roosendaal",
+      "permanent": true
+    }
+  ]
+}
