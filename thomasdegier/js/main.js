@@ -393,31 +393,38 @@
       }
       knoppen.forEach(function (b, n) { b.setAttribute('aria-current', n === i ? 'true' : 'false'); });
     };
+    /* De deuren openen alleen bij het laden van de pagina. Daarna wisselt
+       het project met een rustige overvloeier en loopt de reeks vanzelf door. */
+    var straks = null;
     var naar = function (i) {
-      if (bezig || i === nu) return;
+      if (bezig) { straks = i; return; }
+      if (i === nu) return;
       bezig = true;
-      var nieuw = kamers[i];
-      laad(nieuw, function () {
+      var oud = kamers[nu], nieuw = kamers[i];
+      var klaar = false;
+      var wissel = function () {
+        if (klaar) return;
+        klaar = true;
         toonInfo(i);
-        if (kalm) {
-          kamers[nu].classList.remove('aan'); nieuw.classList.add('aan'); nu = i; bezig = false; return;
-        }
-        lift.classList.add('dicht');
+        nieuw.classList.add('komt');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { nieuw.classList.add('aan'); }); });
         setTimeout(function () {
-          kamers[nu].classList.remove('aan');
-          nieuw.classList.add('aan');
-          nu = i;
-          setTimeout(function () { lift.classList.remove('dicht'); bezig = false; }, 180);
-        }, 960);
-      });
+          oud.classList.remove('aan');
+          nieuw.classList.remove('komt');
+          nu = i; bezig = false;
+          if (straks !== null) { var v = straks; straks = null; naar(v); }
+        }, kalm ? 700 : 1500);
+      };
+      laad(nieuw, wissel);
+      setTimeout(wissel, 2500);
     };
     var start = function () {
       clearInterval(klok);
       if (foto) return;
       klok = setInterval(function () {
-        if (document.hidden || lift.getBoundingClientRect().bottom < 0) return;
+        if (document.hidden || bezig || lift.getBoundingClientRect().bottom < 0) return;
         naar((nu + 1) % kamers.length);
-      }, 8500);
+      }, 6000);
     };
     knoppen.forEach(function (b, n) { b.addEventListener('click', function () { naar(n); start(); }); });
     start();
