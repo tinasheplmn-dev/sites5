@@ -9,7 +9,6 @@
     var raam = baan.querySelector('[data-boog-raam]');
     var rand = baan.querySelector('[data-boog-rand]');
     var tekst = baan.querySelector('[data-boog-tekst]');
-    var zijden = baan.querySelectorAll('.boog-zij');
     var video = baan.querySelector('[data-video]');
 
     if (video && !kalm) {
@@ -28,7 +27,7 @@
       var p = ruimte > 0 ? Math.min(1, Math.max(0, -r.top / ruimte)) : 0;
       var e = p * p * (3 - 2 * p);
       var mobiel = w < 860;
-      var doelB = mobiel ? w * 0.78 : Math.min(w * 0.42, h * 0.68);
+      var doelB = mobiel ? w * 0.82 : Math.min(w * 0.62, h * 1.04);
       var s = (w - doelB) / 2 * e;
       var t = (mobiel ? 96 : h * 0.13) * e;
       var straal = (doelB / 2) * e;
@@ -43,8 +42,6 @@
         tekst.style.transform = 'translate3d(0,' + (-36 * uit).toFixed(1) + 'px,0)';
         tekst.style.visibility = uit >= 1 ? 'hidden' : '';
       }
-      var zij = Math.max(0, (p - 0.62) / 0.3);
-      zijden.forEach(function (z) { z.style.opacity = Math.min(1, zij).toFixed(2); });
     };
     var wacht = false;
     addEventListener('scroll', function () { if (!wacht) { wacht = true; requestAnimationFrame(function () { wacht = false; teken(); }); } }, { passive: true });
@@ -58,16 +55,23 @@
     var knoppen = pak.querySelectorAll('[data-metaal]');
     var panelen = pak.querySelectorAll('[data-paneel]');
     var kies = function (id, focus) {
-      knoppen.forEach(function (k) {
-        var aan = k.dataset.metaal === id;
+      var actief = 0;
+      knoppen.forEach(function (k, i) { if (k.dataset.metaal === id) actief = i; });
+      knoppen.forEach(function (k, i) {
+        var aan = i === actief;
         k.setAttribute('aria-selected', aan ? 'true' : 'false');
+        k.classList.toggle('gehad', i <= actief);
         k.tabIndex = aan ? 0 : -1;
         if (aan && focus) k.focus();
       });
+      pak.style.setProperty('--stap', actief);
       panelen.forEach(function (p) { p.hidden = p.dataset.paneel !== id; });
     };
     knoppen.forEach(function (k, i) {
-      k.addEventListener('click', function () { kies(k.dataset.metaal); });
+      k.addEventListener('click', function () {
+        kies(k.dataset.metaal);
+        if (k.parentElement.scrollWidth > k.parentElement.clientWidth) k.parentElement.scrollTo({ left: k.offsetLeft - (k.parentElement.clientWidth - k.offsetWidth) / 2, behavior: 'smooth' });
+      });
       k.addEventListener('keydown', function (e) {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
@@ -76,14 +80,6 @@
       });
     });
     kies('zilver');
-  }
-
-  /* Beursblok: na de beurs verandert de tekst vanzelf */
-  var kopB = document.querySelector('[data-beurs-kop]');
-  if (kopB && Date.now() > new Date('2026-11-30T00:00:00+01:00').getTime()) {
-    kopB.textContent = 'Casa Essenza stond op de beurs';
-    var dat = document.querySelector('[data-beurs-datum]');
-    if (dat) dat.textContent = 'Excellent Woonbeurs 2026';
   }
 
   /* WhatsApp-kaartje */
