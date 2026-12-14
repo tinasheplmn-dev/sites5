@@ -38,6 +38,8 @@
   <symbol id="i-ontwerp" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="m5 16 10.5-10.5a2.1 2.1 0 0 1 3 3L8 19l-4 1z"/><path d="m13.5 7.5 3 3"/></symbol>
   <!-- stapsteen -->
   <symbol id="i-steen" viewBox="0 0 24 24"><path d="M4 12c0-4 3.5-7 8-7s8 3 8 7-3.5 7-8 7-8-3-8-7z"/></symbol>
+  <!-- prijslabel -->
+  <symbol id="i-label" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.4"/></symbol>
   <symbol id="i-vink" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2.2h5c.1-1 .5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5s-6 6.6-6 10.5a6 6 0 0 0 12 0c0-3.9-6-10.5-6-10.5z"/></symbol>

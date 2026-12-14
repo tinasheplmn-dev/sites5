@@ -23,7 +23,18 @@
   <symbol id="i-sleutel" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.4-.4-2.4z"/></symbol>
   <!-- haak van de botenlift -->
   <symbol id="i-haak" viewBox="0 0 24 24"><path d="M4 3h16M12 3v6"/><path d="M12 9a3.5 3.5 0 1 1-3.5 3.5"/><path d="M5 20h14M7 20l1.5-3h7l1.5 3"/></symbol>
-  <symbol id="i-kwast" viewBox="0 0 24 24"><path d="M5 4h11v5H5z"/><path d="M16 6.5h3v5l-7 1.5v2"/><rect x="10.5" y="15" width="3" height="6" rx=".8"/></symbol>
+  <!-- verfroller voor het onderwaterschip -->
+  <symbol id="i-rol" viewBox="0 0 24 24"><path d="M5 4h11v5H5z"/><path d="M16 6.5h3v5l-7 1.5v2"/><rect x="10.5" y="15" width="3" height="6" rx=".8"/></symbol>
+  <!-- platte kwast voor schilderwerk -->
+  <symbol id="i-kwast" viewBox="0 0 24 24"><path d="M8 3h8v7H8z"/><path d="M10.7 3v3M13.3 3v3"/><path d="M8 10h8l-1.2 3H9.2z"/><path d="M11 13v6.2a1 1 0 0 0 2 0V13"/></symbol>
+  <!-- gescheurde staalplaat: schade -->
+  <symbol id="i-deuk" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="m11 5 2 4-3.5 2.2 3.5 3-1.5 4.8"/></symbol>
+  <!-- schroefas met schroef in zijaanzicht -->
+  <symbol id="i-as" viewBox="0 0 24 24"><path d="M2 12h12.5"/><rect x="5" y="9.5" width="4" height="5" rx=".6"/><circle cx="15.6" cy="12" r="1.1"/><path d="M15.8 10.9c-.3-3 1-5.2 3-5.4 1 1.9-.4 4.200-3 5.400zM15.800 13.100c-.3 3 1 5.200 3 5.400 1-1.900-.400-4.200-3-5.400z"/></symbol>
+  <!-- boegschroef: tunnel dwars door de romp -->
+  <symbol id="i-boegschroef" viewBox="0 0 24 24"><rect x="3" y="7.500" width="18" height="9" rx="1"/><circle cx="12" cy="12" r="1.200"/><path d="M12 10.800V8.200M12 13.200v2.600M5.500 12h3.500M15 12h3.500M7 10.500 5.500 12 7 13.500M17 10.500l1.500 1.500-1.500 1.500"/></symbol>
+  <!-- romp met vernieuwpijl: refit -->
+  <symbol id="i-refit" viewBox="0 0 24 24"><path d="M2.500 16h19L19 20H5z"/><path d="M7.500 12a5 5 0 0 1 9-2.500"/><path d="M17 5.500V10h-4.500"/></symbol>
   <!-- scheepsschroef -->
   <symbol id="i-schroef" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6.5 12.5 3.5 15 3c1.2 2.4-.5 5.6-3 7.2zM13.6 13c3.6-1.2 6.8 0 7.4 2.4-2.3 1.4-5.6.2-7.4-2.4zM10.3 12.9C8 15.8 5 17 3 15.6c.7-2.7 4-3.9 7.3-2.7z"/></symbol>
   <!-- teakdek: planken met naden -->

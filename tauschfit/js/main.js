@@ -14,22 +14,12 @@
   }
 
   /* ---------- Stralen draaien mee met de scroll, schild volgt de muis ---------- */
-  var stralen = document.querySelector('.stralen');
-  if (stralen && !kalm) {
-    var draai = function () { stralen.style.setProperty('--draai', (window.scrollY * 0.06).toFixed(2)); };
+  var stralen = document.querySelectorAll('.stralen');
+  if (stralen.length && !kalm) {
+    var draai = function () { var g = (window.scrollY * 0.06).toFixed(2); stralen.forEach(function (el) { el.style.setProperty('--draai', g); }); };
     window.addEventListener('scroll', draai, { passive: true });
     draai();
   }
-  var hero = document.querySelector('.hero');
-  var schild = document.querySelector('.hero-schild');
-  if (hero && schild && muis && !kalm) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      schild.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5) * 2);
-      schild.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5) * 2);
-    }, { passive: true });
-  }
-
   /* ---------- Rooster: vandaag uitlichten + eerstvolgende les in de hero ---------- */
   var nu = new Date();
   var dag = nu.getDay();
@@ -149,26 +139,18 @@
     rooster.scrollLeft = vandaag.offsetLeft - rooster.offsetLeft - 20;
   }
 
-  /* ---------- Proefles-formulier: bericht klaarzetten voor WhatsApp of mail ---------- */
-  var form = document.querySelector('[data-proefles]');
+  /* ---------- Wie al een proefles heeft staan, ziet in het menu "Mijn proefles" ---------- */
+  try {
+    var pl = JSON.parse(localStorage.getItem('tauschfit-proefles'));
+    if (pl && pl.account && pl.boeking) document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+  } catch (e) {}
+
+  /* ---------- Vraagformulier: bericht klaarzetten voor WhatsApp of mail ---------- */
+  var form = document.querySelector('[data-vraag]');
   if (form) {
-    var params = new URLSearchParams(location.search);
-    var keuze = params.get('training') || params.get('doel');
-    var select = form.querySelector('[name="training"]');
-    if (keuze && select) [].forEach.call(select.options, function (o) { if (o.value === keuze) select.value = keuze; });
     var bericht = function () {
       var d = new FormData(form);
-      var regels = [
-        'Hoi Pascal, ik wil graag een gratis proefles bij Tausch Fit.',
-        '',
-        'Naam: ' + (d.get('naam') || '').trim(),
-        'Telefoon: ' + (d.get('telefoon') || '').trim(),
-        'Training: ' + (select ? select.options[select.selectedIndex].text : ''),
-        'Voorkeur: ' + (d.get('voorkeur') || 'maakt niet uit')
-      ];
-      var opm = (d.get('opmerking') || '').trim();
-      if (opm) regels.push('Opmerking: ' + opm);
-      return regels.join('\n');
+      return ['Hoi Pascal, ik heb een vraag over Tausch Fit.', '', 'Naam: ' + (d.get('naam') || '').trim(), 'Telefoon: ' + (d.get('telefoon') || '').trim(), 'Vraag: ' + (d.get('vraag') || '').trim()].join('\n');
     };
     var controleer = function () {
       var ok = true;
@@ -186,6 +168,10 @@
       var b = document.querySelector('[data-bevestiging]');
       if (b) { b.hidden = false; b.focus(); }
     };
+    if (new URLSearchParams(location.search).get('doel') === '12weken') {
+      var v = form.querySelector('[name="vraag"]');
+      if (v && !v.value) v.value = 'Ik wil meer weten over In 12 weken fit.';
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!controleer()) return;
@@ -195,7 +181,7 @@
     var mail = form.querySelector('[data-mail]');
     if (mail) mail.addEventListener('click', function () {
       if (!controleer()) return;
-      location.href = 'mailto:info@tauschfit.nl?subject=' + encodeURIComponent('Proefles Tausch Fit') + '&body=' + encodeURIComponent(bericht());
+      location.href = 'mailto:info@tauschfit.nl?subject=' + encodeURIComponent('Vraag over Tausch Fit') + '&body=' + encodeURIComponent(bericht());
       klaar();
     });
   }

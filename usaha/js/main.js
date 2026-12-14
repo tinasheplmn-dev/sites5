@@ -49,28 +49,6 @@
     }, 1000);
   }
 
-  /* ---------- Fight card: foto volgt de muis ---------- */
-  var kaart = document.querySelector('[data-fightcard]');
-  var beeld = document.querySelector('[data-bout-beeld]');
-  if (kaart && beeld && muis && !kalm) {
-    var imgs = beeld.querySelectorAll('img');
-    var x = 0, y = 0, tx = 0, ty = 0, loopt = false;
-    var loop = function () {
-      x += (tx - x) * 0.18; y += (ty - y) * 0.18;
-      beeld.style.left = x + 'px'; beeld.style.top = y + 'px';
-      if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) requestAnimationFrame(loop); else loopt = false;
-    };
-    kaart.querySelectorAll('.bout').forEach(function (b, i) {
-      b.addEventListener('pointerenter', function (e) {
-        imgs.forEach(function (im, j) { im.classList.toggle('zicht', j === i); });
-        if (!beeld.classList.contains('aan')) { x = tx = e.clientX + 170; y = ty = e.clientY; }
-        beeld.classList.add('aan');
-      });
-    });
-    kaart.addEventListener('pointermove', function (e) { tx = e.clientX + 170; ty = e.clientY; if (!loopt) { loopt = true; requestAnimationFrame(loop); } });
-    kaart.addEventListener('pointerleave', function () { beeld.classList.remove('aan'); });
-  }
-
   /* ---------- Rooster: vandaag uitlichten ---------- */
   var dagen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   var vandaag = dagen[new Date().getDay()];
@@ -112,33 +90,4 @@
     });
   });
 
-  /* ---------- Proefles-formulier: bericht klaarzetten ---------- */
-  var form = document.querySelector('[data-aanmelden]');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fout = false;
-      form.querySelectorAll('[required]').forEach(function (veld) {
-        var melding = veld.parentNode.querySelector('.fout');
-        var leeg = !veld.value.trim();
-        if (melding) melding.hidden = !leeg;
-        if (leeg) fout = true;
-      });
-      if (fout) { var eerste = form.querySelector('.fout:not([hidden])'); if (eerste) eerste.parentNode.querySelector('input,textarea').focus(); return; }
-      var g = function (n) { var v = form.querySelector('[name="' + n + '"]'); return v ? v.value.trim() : ''; };
-      var soort = form.querySelector('input[name="soort"]:checked');
-      var tekst = 'Hoi Usaha, ik wil graag een proefles plannen.\n\n' +
-        'Naam: ' + g('naam') + '\n' + 'Telefoon: ' + g('telefoon') + '\n' +
-        (g('email') ? 'E-mail: ' + g('email') + '\n' : '') +
-        'Interesse: ' + (soort ? soort.value : 'weet ik nog niet') + '\n' +
-        (g('toelichting') ? '\n' + g('toelichting') : '');
-      var via = e.submitter && e.submitter.dataset.via === 'mail' ? 'mail' : 'whatsapp';
-      var url = via === 'mail'
-        ? 'mailto:' + form.dataset.mail + '?subject=' + encodeURIComponent('Proefles aanvragen') + '&body=' + encodeURIComponent(tekst)
-        : 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(tekst);
-      var klaar = document.querySelector('[data-bevestiging]');
-      if (klaar) { form.hidden = true; klaar.hidden = false; klaar.querySelector('[data-opnieuw]').href = url; klaar.scrollIntoView({ block: 'center' }); }
-      window.open(url, via === 'mail' ? '_self' : '_blank', 'noopener');
-    });
-  }
 })();

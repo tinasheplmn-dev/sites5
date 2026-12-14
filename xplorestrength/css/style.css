@@ -21,7 +21,7 @@
 
   --display: 'Marcellus', 'Trajan Pro', Georgia, serif;
   --body: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-hero: clamp(3rem, 7.4vw, 7rem);
+  --fs-hero: clamp(2.7rem, 5.9vw, 5.6rem);
   --fs-h1: clamp(2.6rem, 5.4vw, 4.8rem);
   --fs-h2: clamp(2.1rem, 4vw, 3.5rem);
   --fs-h3: clamp(1.35rem, 2vw, 1.7rem);
@@ -138,26 +138,26 @@ strong, b { font-weight: 700; color: var(--tekst); }
 .mobiel-menu-voet { margin-top: auto; padding-top: 1.5rem; display: grid; gap: .7rem; }
 .mobiel-menu-voet .knop { width: 100%; }
 
-/* de scroll-lijn: van denken naar doen */
-.denkdoe { position: fixed; left: clamp(.7rem, 1.4vw, 1.4rem); top: 50%; translate: 0 -50%; z-index: 40; display: grid; justify-items: center; gap: .7rem; pointer-events: none; }
-.denkdoe span { writing-mode: vertical-rl; rotate: 180deg; font-size: .7rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--dim); }
-.denkdoe i { display: block; width: 2px; height: 26vh; background: var(--lijn); border-radius: 2px; position: relative; overflow: hidden; }
-.denkdoe i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #4c6fff, #8a6bff 50%, #e6bb6a); transform-origin: top; transform: scaleY(var(--scroll, 0)); }
-
 /* ================= HERO MET VIDEO ================= */
-.hero { position: relative; min-height: min(94vh, 940px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: var(--nacht); }
+.hero { position: relative; min-height: min(88vh, 860px); display: flex; align-items: center; overflow: hidden; isolation: isolate; background: var(--nacht); }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--verloop); opacity: .7; }
 .hero-video { position: absolute; inset: 0; z-index: -2; }
-.hero-video video, .hero-video img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+/* de video staat iets ingezoomd: de lichte streep bovenaan valt buiten beeld en de bokser schuift naar rechts, weg van de tekst */
+.hero-video { overflow: hidden; }
+.hero-video video, .hero-video img { position: absolute; left: 0; top: -17%; width: 124%; height: 124%; max-width: none; object-fit: cover; object-position: 50% 50%; }
 .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(90deg, rgba(9, 10, 24, .95) 0%, rgba(9, 10, 24, .8) 36%, rgba(9, 10, 24, .2) 70%, rgba(9, 10, 24, .35) 100%),
-  linear-gradient(0deg, rgba(9, 10, 24, 1) 0%, rgba(9, 10, 24, 0) 40%),
-  radial-gradient(60% 70% at 85% 30%, rgba(138, 107, 255, .22), transparent 70%); }
-.hero-inhoud { width: var(--wrap); margin-inline: auto; padding-block: clamp(6rem, 13vh, 9rem) clamp(2.5rem, 7vh, 4.5rem); position: relative; }
-.hero h1 { font-size: var(--fs-hero); line-height: .98; }
+  linear-gradient(90deg, rgba(9, 10, 24, .96) 0%, rgba(9, 10, 24, .86) 30%, rgba(9, 10, 24, .38) 58%, rgba(9, 10, 24, .08) 80%, rgba(9, 10, 24, .3) 100%),
+  linear-gradient(180deg, rgba(9, 10, 24, .75) 0%, rgba(9, 10, 24, 0) 22%),
+  linear-gradient(0deg, rgba(9, 10, 24, 1) 0%, rgba(9, 10, 24, 0) 34%),
+  radial-gradient(55% 65% at 82% 42%, rgba(138, 107, 255, .2), transparent 70%); }
+.hero-inhoud { width: var(--wrap); margin-inline: auto; padding-block: clamp(3rem, 7vh, 5rem) clamp(4.5rem, 11vh, 7.5rem); position: relative; }
+.hero .eyebrow { margin-bottom: 1.3rem; }
+.streepje { display: inline-block; width: 2.6rem; height: 1px; background: var(--verloop); }
+.hero h1 { font-size: var(--fs-hero); line-height: 1.02; letter-spacing: -.005em; }
 .hero h1 .regel { display: block; }
-.hero .merklijst { margin-top: 1.8rem; gap: .7rem; }
+.hero .merklijst { margin-top: 2rem; gap: .75rem; padding-left: 1.4rem; border-left: 1px solid var(--lijn-sterk); }
 .hero .merklijst li { font-size: 1.08rem; }
-.hero .knoppen { margin-top: 2rem; }
+.hero .knoppen { margin-top: 2.2rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.5rem; }
 .chip { display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.15rem; border-radius: 999px; background: rgba(9, 10, 24, .6); border: 1px solid var(--lijn-sterk); font-size: 1rem; }
 .chip .ikoon { width: 1.1rem; height: 1.1rem; color: var(--goud); }
@@ -275,11 +275,12 @@ html.js [data-hero].in .kruis-gloed { animation: gloed 2.4s ease 2s 1 both; }
 .loper-band:hover .loper { animation-play-state: paused; }
 
 /* ================= PAGINAKOP ================= */
-.paginakop { position: relative; overflow: hidden; isolation: isolate; min-height: 580px; display: flex; align-items: flex-end; }
+.paginakop { position: relative; overflow: hidden; isolation: isolate; min-height: 540px; display: flex; align-items: center; }
+.paginakop::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--verloop); opacity: .7; }
 .paginakop-beeld { position: absolute; inset: 0; z-index: -2; }
 .paginakop-beeld img, .paginakop-beeld video { width: 100%; height: 100%; object-fit: cover; }
 .paginakop::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(9, 10, 24, .95) 0%, rgba(9, 10, 24, .78) 45%, rgba(9, 10, 24, .25) 100%), linear-gradient(0deg, var(--nacht) 0%, rgba(9, 10, 24, 0) 45%); }
-.paginakop-inhoud { width: var(--wrap); margin-inline: auto; padding-block: 7rem 3.5rem; }
+.paginakop-inhoud { width: var(--wrap); margin-inline: auto; padding-block: 3.5rem 4.5rem; }
 .paginakop h1 { font-size: var(--fs-h1); max-width: 15ch; }
 .paginakop .lead { margin-top: 1.2rem; font-size: 1.15rem; color: var(--dim); max-width: 48ch; }
 .paginakop .knoppen { margin-top: 1.8rem; }
@@ -448,7 +449,6 @@ html.js [data-hero].in .kruis-gloed { animation: gloed 2.4s ease 2s 1 both; }
 .actiebalk a.hoofd .ikoon { color: var(--nacht); }
 
 /* ================= RESPONSIEF ================= */
-@media (max-width: 1100px) { .denkdoe { display: none; } }
 @media (max-width: 1020px) {
   .nav { gap: 1rem; font-size: .9rem; }
   .ingangen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -490,10 +490,11 @@ html.js [data-hero].in .kruis-gloed { animation: gloed 2.4s ease 2s 1 both; }
   .ingang { min-height: 400px; }
 }
 @media (max-width: 640px) {
-  .hero { min-height: auto; }
-  .hero::before { background: linear-gradient(0deg, rgba(9, 10, 24, .98) 0%, rgba(9, 10, 24, .78) 45%, rgba(9, 10, 24, .35) 80%, rgba(9, 10, 24, .6) 100%); }
-  .hero-video video, .hero-video img { object-position: 62% 50%; }
-  .hero-inhoud { padding-top: 8rem; }
+  .hero { min-height: auto; align-items: flex-start; }
+  .hero::before { background: linear-gradient(180deg, rgba(9, 10, 24, .74) 0%, rgba(9, 10, 24, .6) 38%, rgba(9, 10, 24, .86) 72%, rgba(9, 10, 24, 1) 100%); }
+  .hero-video video, .hero-video img { left: -22%; top: -10%; width: 140%; height: 112%; }
+  .hero-inhoud { padding-block: 5.5rem 3rem; }
+  .hero .merklijst { padding-left: 1rem; }
   .hero .knoppen .knop, .paginakop .knoppen .knop, .slot .knoppen .knop { width: 100%; }
   .ingangen, .zes, .kaarten.vier, .data-lijst { grid-template-columns: 1fr; }
   .voet-raster { grid-template-columns: 1fr; }
@@ -505,7 +506,9 @@ html.js [data-hero].in .kruis-gloed { animation: gloed 2.4s ease 2s 1 both; }
   .inhoudsopgave { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  :root { --fs-hero: 2.55rem; --fs-h1: 2.3rem; --fs-h2: 2rem; }
+  :root { --fs-hero: 2.4rem; --fs-h1: 2.3rem; --fs-h2: 2rem; }
+  .streepje { width: 1.3rem; }
+  .hero .eyebrow { letter-spacing: .15em; gap: .5rem; }
   .merkteken { width: 36px; height: 36px; }
   .merkteken .ikoon { width: 17px; height: 17px; }
   .leden { grid-template-columns: 1fr; }

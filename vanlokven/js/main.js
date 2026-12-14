@@ -85,6 +85,50 @@
     meet();
   }
 
+
+  /* ---------- afspraakplanner: dag en tijd kiezen (beschikbaarheid is nu fictief) ---------- */
+  var planner = $('[data-planner]');
+  if (planner) {
+    var dagenEl = $('[data-dagen]', planner), tijdenEl = $('[data-tijden]', planner), keuzeEl = $('[data-planner-keuze] span', planner), momentEl = $('[data-moment]', planner);
+    var slotsWeek = (planner.getAttribute('data-slots') || '').split(','), slotsZa = (planner.getAttribute('data-za-slots') || slotsWeek.join(',')).split(',');
+    var dagNaam = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], maandNaam = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+    var dagVol = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    var gekozenDag = null, gekozenTijd = null;
+    /* fictieve bezetting: vast per datum, zodat het er echt uitziet maar niet verspringt */
+    var bezet = function (d, slot) { var n = d.getDate() * 7 + d.getMonth() * 3 + slot.length * 5 + slot.charCodeAt(0); return n % 4 === 0; };
+    var dagen = [], d = new Date(); d.setHours(0, 0, 0, 0);
+    while (dagen.length < 7) { d = new Date(d.getTime() + 864e5); if (d.getDay() !== 0) dagen.push(new Date(d)); }
+    var toonTijden = function () {
+      tijdenEl.innerHTML = '';
+      var slots = gekozenDag.getDay() === 6 ? slotsZa : slotsWeek;
+      slots.forEach(function (slot) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tijd'; b.textContent = slot + ' uur'; b.setAttribute('aria-pressed', 'false');
+        if (bezet(gekozenDag, slot)) { b.disabled = true; b.title = 'Al bezet'; }
+        b.addEventListener('click', function () {
+          $$('.tijd', tijdenEl).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true'); gekozenTijd = slot; werkBij();
+        });
+        tijdenEl.appendChild(b);
+      });
+    };
+    var werkBij = function () {
+      if (gekozenDag && gekozenTijd) {
+        var t = dagVol[gekozenDag.getDay()] + ' ' + gekozenDag.getDate() + ' ' + maandNaam[gekozenDag.getMonth()] + ' om ' + gekozenTijd + ' uur';
+        keuzeEl.textContent = 'Gekozen: ' + t; momentEl.value = t;
+      } else if (gekozenDag) { keuzeEl.textContent = 'Kies nog een tijd op ' + dagVol[gekozenDag.getDay()] + ' ' + gekozenDag.getDate() + ' ' + maandNaam[gekozenDag.getMonth()]; momentEl.value = ''; }
+    };
+    dagen.forEach(function (dag, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dag'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span>' + dagNaam[dag.getDay()] + '</span><b>' + dag.getDate() + '</b><span>' + maandNaam[dag.getMonth()] + '</span>';
+      b.addEventListener('click', function () {
+        $$('.dag', dagenEl).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); gekozenDag = dag; gekozenTijd = null; toonTijden(); werkBij();
+      });
+      dagenEl.appendChild(b);
+      if (i === 0) b.click();
+    });
+  }
+
   /* ---------- WhatsApp-widget ---------- */
   var waKnop = $('[data-wa-knop]'), waKaart = $('#wa-kaart');
   if (waKnop && waKaart) {
@@ -100,7 +144,8 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); };
-      var tekst = 'Hoi Jeffrey,\n\nIk wil graag een gratis gesprek over onze tuin.\n\nNaam: ' + v('naam') + '\nTelefoon: ' + v('telefoon') + '\nE-mail: ' + v('email') + '\nWaar gaat het om: ' + v('onderwerp') + '\n\nWensen:\n' + (v('wensen') || '(nog niet ingevuld)') + '\n\nGroet,\n' + v('naam');
+      if (form.elements.moment && !v('moment')) { var k = $('[data-planner-keuze] span', form); if (k) k.textContent = 'Kies eerst een dag en een tijd voor het gesprek'; $('[data-planner]', form).scrollIntoView({ block: 'center' }); return; }
+      var tekst = 'Hoi Jeffrey,\n\nIk wil graag een gratis gesprek over onze tuin.\n\nGewenst moment: ' + (v('moment') || '(nog geen moment gekozen)') + '\n\nNaam: ' + v('naam') + '\nTelefoon: ' + v('telefoon') + '\nE-mail: ' + v('email') + '\nWaar gaat het om: ' + v('onderwerp') + '\n\nWensen:\n' + (v('wensen') || '(nog niet ingevuld)') + '\n\nGroet,\n' + v('naam');
       window.location.href = 'mailto:info@vanlokventuinen.nl?subject=' + encodeURIComponent('Gratis gesprek: ' + v('onderwerp')) + '&body=' + encodeURIComponent(tekst);
       var ok = $('[data-form-ok]', form); if (ok) ok.hidden = false;
     });

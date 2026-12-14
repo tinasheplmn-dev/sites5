@@ -79,6 +79,47 @@
     }
   }
 
+
+  /* ---------- planner: dag en dagdeel kiezen (beschikbaarheid is nu fictief) ---------- */
+  $$('[data-planner]').forEach(function (planner) {
+    var dagenEl = $('[data-dagen-lijst]', planner), tijdenEl = $('[data-tijden]', planner), keuzeEl = $('[data-planner-keuze] span', planner), momentEl = $('[data-moment]', planner);
+    var slots = (planner.getAttribute('data-slots') || '').split('|'), aantal = parseInt(planner.getAttribute('data-dagen') || '8', 10);
+    var skip = (planner.getAttribute('data-skip') || '0').split(',').map(Number), start = parseInt(planner.getAttribute('data-start') || '1', 10);
+    var dagNaam = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'], maandNaam = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+    var dagVol = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    var gekozenDag = null, gekozenTijd = null;
+    var bezet = function (d, i) { var n = d.getDate() * 7 + d.getMonth() * 3 + i * 5; return n % 3 === 0; };
+    var dagen = [], d = new Date(); d.setHours(0, 0, 0, 0); d = new Date(d.getTime() + (start - 1) * 864e5);
+    while (dagen.length < aantal) { d = new Date(d.getTime() + 864e5); if (skip.indexOf(d.getDay()) === -1) dagen.push(new Date(d)); }
+    var werkBij = function () {
+      var datum = gekozenDag ? dagVol[gekozenDag.getDay()] + ' ' + gekozenDag.getDate() + ' ' + maandNaam[gekozenDag.getMonth()] : '';
+      if (gekozenDag && gekozenTijd) { keuzeEl.textContent = 'Gekozen: ' + datum + ', ' + gekozenTijd.toLowerCase(); momentEl.value = datum + ', ' + gekozenTijd; }
+      else if (gekozenDag) { keuzeEl.textContent = 'Kies nog een dagdeel op ' + datum; momentEl.value = ''; }
+    };
+    var toonTijden = function () {
+      tijdenEl.innerHTML = '';
+      slots.forEach(function (slot, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'tijd'; b.textContent = slot; b.setAttribute('aria-pressed', 'false');
+        if (bezet(gekozenDag, i)) { b.disabled = true; b.title = 'Al gereserveerd'; }
+        b.addEventListener('click', function () {
+          $$('.tijd', tijdenEl).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          b.setAttribute('aria-pressed', 'true'); gekozenTijd = slot; werkBij();
+        });
+        tijdenEl.appendChild(b);
+      });
+    };
+    dagen.forEach(function (dag, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'dag'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span>' + dagNaam[dag.getDay()] + '</span><b>' + dag.getDate() + '</b><span>' + maandNaam[dag.getMonth()] + '</span>';
+      b.addEventListener('click', function () {
+        $$('.dag', dagenEl).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true'); gekozenDag = dag; gekozenTijd = null; toonTijden(); werkBij();
+      });
+      dagenEl.appendChild(b);
+      if (i === 0) b.click();
+    });
+  });
+
   /* ---------- WhatsApp-widget ---------- */
   var waKnop = $('[data-wa-knop]'), waKaart = $('#wa-kaart');
   if (waKnop && waKaart) {
@@ -89,14 +130,14 @@
   }
 
   /* ---------- formulier inspiratiesessie: nette mail samenstellen ---------- */
-  var form = $('[data-formulier]');
-  if (form) {
+  $$('[data-formulier]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = function (n) { return (form.elements[n] && form.elements[n].value || '').trim(); };
-      var tekst = 'Beste team TIM,\n\nIk wil graag een inspiratiesessie claimen.\n\nNaam: ' + v('naam') + '\nAdres: ' + v('adres') + ', ' + v('plaats') + '\nTelefoon: ' + v('telefoon') + '\nE-mail: ' + v('email') + '\nInteresse: ' + v('interesse') + '\nFase: ' + v('fase') + '\n\nWensen:\n' + (v('wensen') || '(nog niet ingevuld)') + '\n\nMet vriendelijke groet,\n' + v('naam');
+      if (form.elements.moment && !v('moment')) { var k = $('[data-planner-keuze] span', form); if (k) k.textContent = 'Kies eerst een dag en een dagdeel voor je sessie'; $('[data-planner]', form).scrollIntoView({ block: 'center' }); return; }
+      var tekst = 'Beste team TIM,\n\nIk wil graag een inspiratiesessie claimen.\n\nGewenst moment: ' + (v('moment') || '(nog geen moment gekozen)') + '\n\nNaam: ' + v('naam') + '\nAdres: ' + v('adres') + ', ' + v('plaats') + '\nTelefoon: ' + v('telefoon') + '\nE-mail: ' + v('email') + '\nInteresse: ' + v('interesse') + '\nFase: ' + v('fase') + '\n\nWensen:\n' + (v('wensen') || '(nog niet ingevuld)') + '\n\nMet vriendelijke groet,\n' + v('naam');
       window.location.href = 'mailto:info@tim-exclusivegardens.com?subject=' + encodeURIComponent('Inspiratiesessie: ' + v('interesse')) + '&body=' + encodeURIComponent(tekst);
       var ok = $('[data-form-ok]', form); if (ok) ok.hidden = false;
     });
-  }
+  });
 })();

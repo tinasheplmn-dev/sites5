@@ -436,3 +436,39 @@
     });
   }
 })();
+
+/* Behandelingen op de homepage: de aangewezen regel bepaalt welke foto in de
+   spiegel staat. Loopt rustig vanzelf door tot iemand een regel aanwijst. */
+(function () {
+  'use strict';
+  var toon = document.querySelector('[data-toon]');
+  if (!toon) return;
+  var rijen = [].slice.call(toon.querySelectorAll('[data-toon-rij]'));
+  var beelden = toon.querySelectorAll('.toon-beeld .spiegel img');
+  var naam = toon.querySelector('[data-toon-naam]'), prijs = toon.querySelector('[data-toon-prijs]'), knop = toon.querySelector('[data-toon-knop]');
+  var actief = 0, timer = null, zelf = false;
+  function zet(i) {
+    actief = i;
+    rijen.forEach(function (r, n) { r.classList.toggle('actief', n === i); });
+    beelden.forEach(function (b, n) { b.classList.toggle('actief', n === i); });
+    var d = rijen[i].dataset;
+    if (naam) naam.textContent = d.naam;
+    if (prijs) prijs.textContent = d.prijs;
+    if (knop) { if (d.cat) { knop.textContent = 'Boek deze behandeling'; knop.setAttribute('href', 'afspraak.html?cat=' + d.cat); } else { knop.textContent = 'Bel voor een prijs'; knop.setAttribute('href', 'tel:+31736136458'); } }
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  rijen.forEach(function (r, i) {
+    r.addEventListener('mouseenter', function () { zelf = true; stop(); zet(i); });
+    r.addEventListener('focus', function () { zelf = true; stop(); zet(i); });
+  });
+  zet(0);
+  var stil = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!stil && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        stop();
+        if (e.isIntersecting && !zelf && window.innerWidth > 860) timer = setInterval(function () { zet((actief + 1) % rijen.length); }, 3200);
+      });
+    }, { threshold: .35 }).observe(toon);
+  }
+})();

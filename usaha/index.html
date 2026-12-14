@@ -37,17 +37,17 @@
   <div class="wrap">
     <a href="index.html" class="logo" aria-label="Usaha Boksen Tilburg, naar de homepage"><img src="assets/img/logo-160.webp" alt="" width="70" height="70"><span class="woord" aria-hidden="true">Usaha<small>Tilburg</small></span></a>
     <nav class="nav" aria-label="Hoofdmenu">
-      <a href="groepslessen.html">Groepslessen</a><a href="personal-training.html">Personal training</a><a href="over-usaha.html">Over Usaha</a><a href="boxinggear.html">Boxinggear</a><a href="proefles.html">Contact</a>
-      <a href="proefles.html#aanmelden" class="knop">Gratis proefles</a>
+      <a href="groepslessen.html">Groepslessen</a><a href="personal-training.html">Personal training</a><a href="over-usaha.html">Over Usaha</a><a href="boxinggear.html">Boxinggear</a><a href="proefles.html#contact">Contact</a>
+      <a href="proefles.html#planner" class="knop" data-proefknop>Gratis proefles</a>
     </nav>
     <button class="menuknop" type="button" aria-expanded="false" aria-controls="mobiel-menu" aria-label="Menu openen" data-menuknop><span></span></button>
   </div>
 </header>
 <nav class="mobiel-menu" id="mobiel-menu" aria-label="Mobiel menu" data-menu>
   <a href="index.html">Home</a>
-  <a href="groepslessen.html">Groepslessen</a><a href="personal-training.html">Personal training</a><a href="over-usaha.html">Over Usaha</a><a href="boxinggear.html">Boxinggear</a><a href="proefles.html">Contact</a>
+  <a href="groepslessen.html">Groepslessen</a><a href="personal-training.html">Personal training</a><a href="over-usaha.html">Over Usaha</a><a href="boxinggear.html">Boxinggear</a><a href="proefles.html#contact">Contact</a>
   <div class="voet">
-    <a href="proefles.html#aanmelden" class="knop">Boek je gratis proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+    <a href="proefles.html#planner" class="knop">Boek je gratis proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
     <a href="tel:+31619607632" class="knop knop-lijn"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel Usaha</a>
   </div>
 </nav>
@@ -58,7 +58,7 @@
   <div class="wrap hero-grid">
     <div class="hero-tekst">
       <p class="affiche-kop" data-hero-item><i></i>Usaha boksschool · Tilburg 013</p>
-      <h1 aria-label="Leer echt boksen"><span class="regel">Leer echt</span><span class="regel">boksen</span></h1>
+      <h1 aria-label="Leer echt boksen"><span class="regel">Leer echt <span class="accent">boksen</span></span></h1>
       <ul class="hero-bullets" data-hero-item>
         <li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-hand"/></svg></span>Kleine groepen, persoonlijke aandacht</li>
         <li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-stopwatch"/></svg></span>Techniek, kracht en conditie in één les</li>
@@ -66,7 +66,7 @@
         <li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-handschoen"/></svg></span>Je eerste les is gratis</li>
       </ul>
       <div class="knoppen" data-hero-item>
-        <a href="proefles.html#aanmelden" class="knop knop-groot">Boek je gratis proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
+        <a href="proefles.html#planner" class="knop knop-groot">Boek je gratis proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a>
         <a href="groepslessen.html#rooster" class="knop knop-lijn knop-groot"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Bekijk het rooster</a>
       </div>
       <div class="chips" data-hero-item>
@@ -85,7 +85,7 @@
 
 <section class="sectie" data-ronde="Waarom Usaha" aria-labelledby="usp-kop">
   <div class="wrap">
-    <div class="kop-blok" data-rev><p class="label links">Waarom Usaha</p><h2 id="usp-kop">Drie kaartjes voor <span class="omlijnd">jouw avond</span></h2></div>
+    <div class="kop-blok" data-rev><p class="label links">Waarom Usaha</p><h2 id="usp-kop">Waarom boksen bij <span class="accent">Usaha</span></h2></div>
     <div class="tickets rij-carrousel" aria-roledescription="carrousel" data-rev data-stagger>
   <article class="ticket"><div class="ticket-binnen">
     <div class="ticket-foto"><img src="assets/img/menno-bandages.webp" alt="Menno legt bandages om de handen van een lid" width="1280" height="853" loading="lazy" decoding="async" ><span class="ticket-nr">Nr. 01</span></div>
@@ -105,27 +105,59 @@
 
 <section class="sectie tweede" data-ronde="Het aanbod" aria-labelledby="aanbod-kop">
   <div class="wrap">
-    <div class="kop-blok" data-rev><p class="label links">Het programma</p><h2 id="aanbod-kop">Kies je <span class="omlijnd">partij</span></h2></div>
-    <div class="fightcard" data-fightcard data-rev data-stagger>
-      <a class="bout" href="groepslessen.html"><span class="mobiel-foto"><img src="assets/img/schaduwboksen.webp" alt="Groepsles met schaduwboksen bij Usaha" width="1100" height="1650" loading="lazy" decoding="async" ></span><span class="bout-nr" aria-hidden="true">01</span><h3>Groepslessen</h3><p>Boks- en conditietraining in een energieke groep, voor alle niveaus.</p><span class="prijs">€ 32<small>per maand</small></span><span class="pijlbol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span></a>
-      <a class="bout" href="personal-training.html"><span class="mobiel-foto"><img src="assets/img/menno-bandages.webp" alt="Menno tijdens een personal training" width="1280" height="853" loading="lazy" decoding="async" ></span><span class="bout-nr" aria-hidden="true">02</span><h3>Personal training</h3><p>Tien lessen van een uur, volledig afgestemd op jouw doel.</p><span class="prijs">€ 50<small>per les</small></span><span class="pijlbol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span></a>
-      <a class="bout" href="proefles.html#aanmelden"><span class="mobiel-foto"><img src="assets/img/waterbokszak.webp" alt="Een lid bokst tegen de waterbokszak" width="853" height="1280" loading="lazy" decoding="async" ></span><span class="bout-nr" aria-hidden="true">03</span><h3>Gratis proefles</h3><p>Ervaar de basis, de sfeer en onze manier van trainen.</p><span class="prijs">€ 0<small>geheel gratis</small></span><span class="pijlbol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span></a>
-      <a class="bout" href="boxinggear.html"><span class="mobiel-foto"><img src="assets/img/witte-handschoenen.webp" alt="Witte Usaha-bokshandschoenen" width="1000" height="1500" loading="lazy" decoding="async" ></span><span class="bout-nr" aria-hidden="true">04</span><h3>Usaha Boxinggear</h3><p>Onze eigen lijn handschoenen, bandages en trainingsmateriaal.</p><span class="prijs">€ 10<small>vanaf</small></span><span class="pijlbol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span></a>
+    <div class="kop-blok" data-rev><p class="label links">Het aanbod</p><h2 id="aanbod-kop">Lessen en <span class="accent">tarieven</span></h2></div>
+    <div class="partijen rij-carrousel" aria-roledescription="carrousel" data-rev data-stagger>
+      <a class="partij" href="groepslessen.html">
+        <img src="assets/img/schaduwboksen.webp" alt="Groepsles met schaduwboksen bij Usaha" width="1100" height="1650" loading="lazy" decoding="async" >
+        <span class="partij-nr" aria-hidden="true">01</span>
+        <span class="partij-tekst">
+          <span class="partij-label"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-groep"/></svg> € 32 per maand</span>
+          <strong class="partij-titel">Groepslessen</strong>
+          <span class="partij-uitleg">Boks- en conditietraining in een energieke groep, voor alle niveaus.</span>
+          <span class="partij-link">Bekijk de groepslessen <svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </span>
+      </a><a class="partij" href="personal-training.html">
+        <img src="assets/img/menno-bandages.webp" alt="Menno tijdens een personal training" width="1280" height="853" loading="lazy" decoding="async" >
+        <span class="partij-nr" aria-hidden="true">02</span>
+        <span class="partij-tekst">
+          <span class="partij-label"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-hand"/></svg> € 50 per les</span>
+          <strong class="partij-titel">Personal training</strong>
+          <span class="partij-uitleg">Tien lessen van een uur, volledig afgestemd op jouw doel.</span>
+          <span class="partij-link">Bekijk personal training <svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </span>
+      </a><a class="partij" href="proefles.html#planner">
+        <img src="assets/img/waterbokszak.webp" alt="Een lid bokst tegen de waterbokszak" width="853" height="1280" loading="lazy" decoding="async" >
+        <span class="partij-nr" aria-hidden="true">03</span>
+        <span class="partij-tekst">
+          <span class="partij-label"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-handschoen"/></svg> € 0 geheel gratis</span>
+          <strong class="partij-titel">Gratis proefles</strong>
+          <span class="partij-uitleg">Ervaar de basis, de sfeer en onze manier van trainen.</span>
+          <span class="partij-link">Plan je proefles <svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </span>
+      </a><a class="partij" href="boxinggear.html">
+        <img src="assets/img/witte-handschoenen.webp" alt="Witte Usaha-bokshandschoenen" width="1000" height="1500" loading="lazy" decoding="async" >
+        <span class="partij-nr" aria-hidden="true">04</span>
+        <span class="partij-tekst">
+          <span class="partij-label"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg> vanaf € 10</span>
+          <strong class="partij-titel">Usaha Boxinggear</strong>
+          <span class="partij-uitleg">Onze eigen lijn handschoenen, bandages en trainingsmateriaal.</span>
+          <span class="partij-link">Bekijk de collectie <svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></span>
+        </span>
+      </a>
     </div>
   </div>
-  <div class="bout-beeld" data-bout-beeld aria-hidden="true"><img src="assets/img/schaduwboksen.webp" alt="" width="1100" height="1650" loading="lazy" decoding="async" ><img src="assets/img/menno-bandages.webp" alt="" width="1280" height="853" loading="lazy" decoding="async" ><img src="assets/img/waterbokszak.webp" alt="" width="853" height="1280" loading="lazy" decoding="async" ><img src="assets/img/witte-handschoenen.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async" ></div>
 </section>
 
 <section class="sectie" id="rooster" data-ronde="Het rooster" aria-labelledby="rooster-kop">
   <div class="wrap">
-    <div class="kop-blok" data-rev><p class="label links">Lestijden</p><h2 id="rooster-kop">Vier avonden <span class="omlijnd">en een ochtend</span></h2><p>Elke les is boks- en conditietraining, voor alle niveaus. Kies 1, 2 of 3 keer per week.</p></div>
+    <div class="kop-blok" data-rev><p class="label links">Lestijden</p><h2 id="rooster-kop">Het <span class="accent">lesrooster</span></h2><p>Elke les is boks- en conditietraining, voor alle niveaus. Kies 1, 2 of 3 keer per week.</p></div>
     <div class="programma" data-rev data-stagger><div class="dag" data-dag="maandag"><h3>maandag</h3><div class="les"><strong>19.00-20.15</strong><span>Boks- en conditietraining</span></div><div class="les"><strong>20.15-21.15</strong><span>Boks- en conditietraining</span></div></div><div class="dag" data-dag="dinsdag"><h3>dinsdag</h3><div class="les"><strong>19.00-20.00</strong><span>Boks- en conditietraining</span></div></div><div class="dag" data-dag="woensdag"><h3>woensdag</h3><div class="les"><strong>19.00-20.15</strong><span>Boks- en conditietraining</span></div><div class="les"><strong>20.15-21.15</strong><span>Boks- en conditietraining</span></div></div><div class="dag" data-dag="donderdag"><h3>donderdag</h3><div class="les"><strong>19.00-20.00</strong><span>Boks- en conditietraining</span></div></div><div class="dag" data-dag="zaterdag"><h3>zaterdag</h3><div class="les"><strong>09.30-10.30</strong><span>Boks- en conditietraining</span></div></div></div>
   </div>
 </section>
 
 <section class="sectie tweede" data-ronde="Jouw hoek" aria-labelledby="hoek-kop">
   <div class="wrap">
-    <div class="kop-blok" data-rev><p class="label links">In jouw hoek</p><h2 id="hoek-kop">Vier trainers, <span class="omlijnd">één familie</span></h2><p>Allemaal Tubalawony: Kenny traint samen met zijn zonen. De boksinstructeurs hebben een certificaat van de Nederlandse Boksbond.</p></div>
+    <div class="kop-blok" data-rev><p class="label links">In jouw hoek</p><h2 id="hoek-kop">Onze vier <span class="accent">trainers</span></h2><p>Allemaal Tubalawony: Kenny traint samen met zijn zonen. De boksinstructeurs hebben een certificaat van de Nederlandse Boksbond.</p></div>
     <div class="trainers rij-carrousel" aria-roledescription="carrousel" data-rev data-stagger>
       <article class="trainer"><div class="trainer-binnen" data-nr="01"><div class="portret"><img src="assets/img/trainer-menno.webp" alt="Menno Tubalawony, boksinstructeur bij Usaha" width="700" height="700" loading="lazy" decoding="async" ></div><h3>Menno</h3><p class="rol">Boksinstructeur</p><p>Bokser sinds zijn vijftiende. Ontwikkelt de lessen.</p></div></article><article class="trainer"><div class="trainer-binnen" data-nr="02"><div class="portret"><img src="assets/img/trainer-chiaro.webp" alt="Chiaro Tubalawony, boksinstructeur bij Usaha" width="700" height="700" loading="lazy" decoding="async" ></div><h3>Chiaro</h3><p class="rol">Boksinstructeur</p><p>Rode baret, praktijkopleider en EHBO.</p></div></article><article class="trainer"><div class="trainer-binnen" data-nr="03"><div class="portret"><img src="assets/img/trainer-angelo.webp" alt="Angelo Tubalawony, boksinstructeur bij Usaha" width="700" height="700" loading="lazy" decoding="async" ></div><h3>Angelo</h3><p class="rol">Boksinstructeur</p><p>Draagt zijn passie over op elk lid.</p></div></article><article class="trainer"><div class="trainer-binnen" data-nr="04"><div class="portret"><img src="assets/img/trainer-kenny.webp" alt="Kenny Tubalawony, assistent-trainer bij Usaha" width="700" height="700" loading="lazy" decoding="async" ></div><h3>Kenny</h3><p class="rol">Assistent-trainer</p><p>Leert je de basis, met hart en ziel.</p></div></article>
     </div>
@@ -183,7 +215,7 @@
 
 <section class="sectie" data-ronde="Achter de schermen" aria-labelledby="insta-kop">
   <div class="wrap">
-    <div class="kop-blok" data-rev><p class="label links">@usaha013</p><h2 id="insta-kop">Uit de <span class="omlijnd">zaal</span></h2></div>
+    <div class="kop-blok" data-rev><p class="label links">@usaha013</p><h2 id="insta-kop">Kijk mee in de <span class="accent">zaal</span></h2></div>
     <div class="contactvel" data-rev="schaal">
       <div class="vel">
         <a class="raam groot favoriet" href="https://www.instagram.com/usaha013/" target="_blank" rel="noopener" aria-label="Bekijk Usaha op Instagram"><img src="assets/img/ig-usaha-bord.webp" alt="Padtraining onder het Usaha-bord" width="1400" height="1404" loading="lazy" decoding="async" ><span class="frame">13A</span></a>
@@ -212,10 +244,10 @@
   <div class="wrap split">
     <div class="split-tekst" data-rev>
       <p class="label links">De zaal</p>
-      <h2 id="locatie-kop">IJskelderstraat 25, <span class="omlijnd">Tilburg</span></h2>
+      <h2 id="locatie-kop">Hier vind je <span class="accent">Usaha</span></h2>
       <p class="dim">Op korte afstand van het centrum en makkelijk bereikbaar vanuit heel Tilburg, Goirle, Oisterwijk en Berkel-Enschot.</p>
       <ul class="merklijst "><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg></span><span>IJskelderstraat 25, 5046 NK Tilburg</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg></span><span>Les op maandag tot en met donderdag en zaterdag</span></li><li><span class="merk-bol"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tas"/></svg></span><span>Neem sportkleding, zaalschoenen en water mee</span></li></ul>
-      <div class="knoppen"><a class="knop" href="https://www.google.com/maps/dir/?api=1&destination=IJskelderstraat%2025%2C%205046%20NK%20Tilburg" target="_blank" rel="noopener"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Plan je route</a><a class="knop knop-lijn" href="proefles.html#aanmelden">Boek je proefles</a></div>
+      <div class="knoppen"><a class="knop" href="https://www.google.com/maps/dir/?api=1&destination=IJskelderstraat%2025%2C%205046%20NK%20Tilburg" target="_blank" rel="noopener"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-pin"/></svg> Plan je route</a><a class="knop knop-lijn" href="proefles.html#planner">Boek je proefles</a></div>
     </div>
     <div class="lijstfoto" data-rev="schaal">
       <div class="vlak"><img src="assets/img/schaduwboksen.webp" alt="Schaduwboksen onder het Usaha-bord in de zaal" width="1100" height="1650" loading="lazy" decoding="async" ></div>
@@ -227,9 +259,9 @@
   <div class="achter"><img src="assets/img/ig-ring-sparren.webp" alt="" width="1600" height="1077" loading="lazy" decoding="async" ></div>
   <div class="wrap" data-rev>
     <p class="label">Let the gain begin</p>
-    <h2 style="margin-top:1rem">Ready to <span class="omlijnd">rumble?</span></h2>
+    <h2 style="margin-top:1rem">Ready to <span class="accent">rumble?</span></h2>
     <p>Je eerste les is gratis. Trek je sportkleding aan, neem water mee en ervaar het zelf.</p>
-    <div class="knoppen"><a href="proefles.html#aanmelden" class="knop knop-groot">Boek je gratis proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="groepslessen.html#rooster" class="knop knop-lijn knop-groot"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Bekijk het rooster</a></div>
+    <div class="knoppen"><a href="proefles.html#planner" class="knop knop-groot">Boek je gratis proefles <svg class="ikoon pijl" aria-hidden="true"><use href="assets/iconen.svg#i-pijl"/></svg></a><a href="groepslessen.html#rooster" class="knop knop-lijn knop-groot"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Bekijk het rooster</a></div>
   </div>
 </section>
 </main>
@@ -245,7 +277,7 @@
       <div><h3>Trainen</h3><ul>
         <li><a href="groepslessen.html">Groepslessen</a></li>
         <li><a href="personal-training.html">Personal training</a></li>
-        <li><a href="proefles.html#aanmelden">Gratis proefles</a></li>
+        <li><a href="proefles.html#planner">Gratis proefles</a></li>
         <li><a href="boxinggear.html">Usaha Boxinggear</a></li>
       </ul></div>
       <div><h3>Contact</h3><ul>
@@ -270,10 +302,12 @@
 <nav class="actiebalk" aria-label="Snel contact" data-mobielcta>
   <a href="tel:+31619607632"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-tel"/></svg> Bel</a>
   <a href="groepslessen.html#rooster"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-kalender"/></svg> Rooster</a>
-  <a href="proefles.html#aanmelden" class="hoofd"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-handschoen"/></svg> Proefles</a>
+  <a href="proefles.html#planner" class="hoofd"><svg class="ikoon " aria-hidden="true"><use href="assets/iconen.svg#i-handschoen"/></svg> Proefles</a>
 </nav>
 <div class="scroll-balk" aria-hidden="true"></div>
 <script src="js/motion.js" defer></script>
 <script src="js/main.js" defer></script>
+<script>window.PLANNER={"sleutel":"usaha-proefles","club":"Usaha","afzender":"Menno, Usaha Tilburg","knop":"Gratis proefles","knopMijn":"Mijn proefles","standaard":"vroeg","waarZin":"aan de IJskelderstraat 25 in Tilburg","meenemen":"sportkleding, zaalschoenen, water en een handdoekje","vervolg":"Voor <strong>€ 32 per maand</strong> train je elke week mee.","vervolgKnop":"Word lid","naAfloop":"Eén gratis proefles per persoon. Verder trainen? Bekijk de abonnementen of bel Usaha.","lessen":{"vroeg":{"naam":"Boksles van 19.00 uur","mailnaam":"gratis proefles boksen","prijs":"gratis proefles","uitleg":"De les van 19.00 uur is op maandag, dinsdag, woensdag en donderdag.","rooster":{"1":"19.00-20.15","2":"19.00-20.00","3":"19.00-20.15","4":"19.00-20.00"}},"laat":{"naam":"Boksles van 20.15 uur","mailnaam":"gratis proefles boksen","prijs":"gratis proefles","uitleg":"De les van 20.15 uur is op maandag en woensdag.","rooster":{"1":"20.15-21.15","3":"20.15-21.15"}},"zaterdag":{"naam":"Boksles op zaterdagochtend","mailnaam":"gratis proefles boksen","prijs":"gratis proefles","uitleg":"Op zaterdag is de les van 09.30 tot 10.30 uur.","rooster":{"6":"09.30-10.30"}}}};</script>
+<script src="js/proefles.js" defer></script>
 </body>
 </html>

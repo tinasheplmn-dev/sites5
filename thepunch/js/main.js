@@ -3,7 +3,7 @@
    - herovideo met pauzeknop, spaart data bij Save-Data en minder beweging
    - rooster: vandaag uitgelicht, live chip met de volgende training
    - carrouselknoppen voor reviews op mobiel
-   - proeflesformulier dat een nette mail opstelt
+   - menuknop wordt "Mijn proefles" voor wie er een heeft gepland (de planner zelf: js/proefles.js)
    Alles fail-open: zonder JavaScript staat er een complete pagina. */
 (function () {
   'use strict';
@@ -115,43 +115,11 @@
     document.querySelectorAll('details[data-mobiel-dicht]').forEach(function (d) { d.open = false; });
   }
 
-  /* ---------- Proeflesformulier: stelt een mail op ---------- */
-  var form = document.querySelector('[data-proefles]');
-  if (form) {
-    var meld = function (veld, tekst) {
-      var fout = form.querySelector('[data-fout="' + veld + '"]');
-      if (fout) { fout.textContent = tekst; fout.hidden = !tekst; }
-    };
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var f = new FormData(form);
-      var naam = (f.get('naam') || '').trim();
-      var tel = (f.get('telefoon') || '').trim();
-      var les = f.get('les') || '';
-      var avond = f.get('avond') || '';
-      var opm = (f.get('opmerking') || '').trim();
-      var ok = true;
-      meld('naam', naam ? '' : 'Vul je naam in, dan weet Harold wie er komt.');
-      if (!naam) ok = false;
-      meld('telefoon', /[0-9]{9,}/.test(tel.replace(/\D/g, '')) ? '' : 'Vul een telefoonnummer in waarop Harold je kan bereiken.');
-      if (!/[0-9]{9,}/.test(tel.replace(/\D/g, ''))) ok = false;
-      meld('les', les ? '' : 'Kies de les die je wilt proberen.');
-      if (!les) ok = false;
-      if (!ok) { var eerste = form.querySelector('[data-fout]:not([hidden])'); if (eerste) eerste.scrollIntoView({ block: 'center' }); return; }
-      var regels = [
-        'Hoi Harold,', '',
-        'Ik wil graag een gratis proefles doen bij The Punch.', '',
-        'Naam: ' + naam,
-        'Telefoon: ' + tel,
-        'Les: ' + les,
-        'Voorkeursavond: ' + (avond || 'maakt niet uit')
-      ];
-      if (opm) regels.push('', 'Opmerking: ' + opm);
-      regels.push('', 'Groet, ' + naam);
-      var href = 'mailto:haroldverhoekx@home.nl?subject=' + encodeURIComponent('Proefles ' + les + ': ' + naam) + '&body=' + encodeURIComponent(regels.join('\n'));
-      window.location.href = href;
-      var klaar = document.querySelector('[data-proefles-klaar]');
-      if (klaar) { klaar.hidden = false; form.hidden = true; klaar.focus(); }
-    });
-  }
+  /* ---------- Wie al een proefles heeft staan, ziet "Mijn proefles" in het menu ---------- */
+  try {
+    var pl = JSON.parse(localStorage.getItem('punch-proefles') || 'null');
+    if (pl && pl.account && pl.boeking) {
+      document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+    }
+  } catch (e) {}
 })();
