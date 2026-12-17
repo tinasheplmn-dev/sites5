@@ -286,6 +286,9 @@ body.menu-open { overflow: hidden; }
 .review .reviewer > div { display: flex; align-items: center; gap: .75rem; }
 .review .avatar { width: 42px; height: 42px; background: var(--papier-2); color: var(--merk); }
 .review p { font-size: 1.02rem; color: var(--tekst); }
+.review-rij.enkel { grid-template-columns: minmax(0, 1fr); }
+.review-rij.enkel .review { align-content: center; gap: 1.4rem; padding: clamp(1.6rem, 4vw, 2.6rem); }
+.review-rij.enkel .review p { font-size: clamp(1.15rem, .8vw + .8rem, 1.45rem); line-height: 1.45; }
 .review.voorbeeld { border-style: dashed; border-color: rgba(31, 75, 129, .35); background: rgba(255, 255, 255, .6); }
 .voorbeeld-label { position: absolute; top: -11px; right: 16px; font-family: var(--display); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: var(--cta); color: var(--inkt); padding: .2rem .6rem; border-radius: 999px; }
 .reviews-voet { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; }
