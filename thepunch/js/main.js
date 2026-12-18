@@ -8,6 +8,11 @@
 (function () {
   'use strict';
   var kalm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Engelse homepage (en/index.html): teksten in het Engels, paden één map hoger */
+  var EN = document.documentElement.lang === 'en';
+  var PAD = EN ? '../' : '';
+  var LESNAAM = { 'Jeugdboksen 12+': 'Youth boxing 12+', 'Boxercise vrouwen': 'Boxercise for women', 'Elite boksen 16+': 'Elite boxing 16+' };
+  function les(n) { return EN ? (LESNAAM[n] || n) : n; }
 
   /* ---------- Rooster als data (zelfde als op de pagina's) ---------- */
   var ROOSTER = {
@@ -18,7 +23,8 @@
   };
   var DAGEN = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
   function minuten(t) { var p = t.split(':'); return +p[0] * 60 + +p[1]; }
-  function punt(t) { return t.replace(':', '.'); }
+  if (EN) DAGEN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function punt(t) { return EN ? t : t.replace(':', '.'); }
 
   var nu = new Date();
   var dag = nu.getDay();
@@ -32,13 +38,13 @@
     var vandaag = ROOSTER[dag] || [];
     for (var i = 0; i < vandaag.length; i++) {
       var s = vandaag[i];
-      if (m >= minuten(s[0]) && m < minuten(s[1])) { tekst = 'Nu in de ring: ' + s[2] + ', tot ' + punt(s[1]); break; }
-      if (m < minuten(s[0])) { tekst = 'Vanavond: ' + s[2] + ' om ' + punt(s[0]); break; }
+      if (m >= minuten(s[0]) && m < minuten(s[1])) { tekst = (EN ? 'In the ring now: ' + les(s[2]) + ', until ' : 'Nu in de ring: ' + s[2] + ', tot ') + punt(s[1]); break; }
+      if (m < minuten(s[0])) { tekst = (EN ? 'Tonight: ' + les(s[2]) + ' at ' : 'Vanavond: ' + s[2] + ' om ') + punt(s[0]); break; }
     }
     if (!tekst) {
       for (var d = 1; d <= 7; d++) {
         var dd = (dag + d) % 7;
-        if (ROOSTER[dd]) { tekst = 'Volgende training: ' + DAGEN[dd] + ' ' + punt(ROOSTER[dd][0][0]); break; }
+        if (ROOSTER[dd]) { tekst = (EN ? 'Next training: ' : 'Volgende training: ') + DAGEN[dd] + ' ' + punt(ROOSTER[dd][0][0]); break; }
       }
     }
     if (tekst) chip.innerHTML = '<span class="stip" aria-hidden="true"></span>' + tekst;
@@ -53,8 +59,8 @@
     var zetKnop = function () {
       if (!vknop) return;
       var speelt = !video.paused;
-      vknop.setAttribute('aria-label', speelt ? 'Video pauzeren' : 'Video afspelen');
-      vknop.querySelector('use').setAttribute('href', 'assets/iconen.svg#' + (speelt ? 'i-pauze' : 'i-speel'));
+      vknop.setAttribute('aria-label', speelt ? (EN ? 'Pause video' : 'Video pauzeren') : (EN ? 'Play video' : 'Video afspelen'));
+      vknop.querySelector('use').setAttribute('href', PAD + 'assets/iconen.svg#' + (speelt ? 'i-pauze' : 'i-speel'));
     };
     video.addEventListener('play', zetKnop);
     video.addEventListener('pause', zetKnop);
@@ -119,7 +125,7 @@
   try {
     var pl = JSON.parse(localStorage.getItem('punch-proefles') || 'null');
     if (pl && pl.account && pl.boeking) {
-      document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = 'Mijn proefles'; });
+      document.querySelectorAll('[data-proefknop]').forEach(function (k) { k.textContent = EN ? 'My trial class' : 'Mijn proefles'; });
     }
   } catch (e) {}
 })();

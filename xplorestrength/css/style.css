@@ -518,6 +518,26 @@ html.js [data-hero].in .kruis-gloed { animation: gloed 2.4s ease 2s 1 both; }
   html.js [data-hero].in .kruis-gloed { animation: none; opacity: .5; }
 }
 
+/* ---------- taalknop NL | EN (alleen op de homepage) ---------- */
+.taalknop { display: inline-flex; align-items: center; flex: none; padding: 2px; border: 1px solid var(--lijn-sterk); border-radius: 999px; }
+.taalknop a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .55rem; border-radius: 999px; font-weight: 700; font-size: .86rem; letter-spacing: .08em; color: var(--dim); transition: color .2s, background-color .2s; }
+.taalknop a:hover { color: var(--tekst); }
+.taalknop a[aria-current] { background: var(--goud); color: var(--nacht); }
+.taalknop a:focus-visible { outline: 2px solid var(--goud-licht); outline-offset: 2px; }
+.kop .wrap:has(.taalknop) .nav { margin-left: auto; }
+/* tussen tablet en breed desktop past menu + taalknop niet naast elkaar: dan het menu achter de menuknop, de intake-knop blijft staan */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .kop .wrap:has(.taalknop) { gap: 1rem; }
+  .kop .wrap:has(.taalknop) .nav .streep { display: none; }
+  .kop .wrap:has(.taalknop) .menuknop { display: grid; }
+}
+@media (max-width: 860px) {
+  .kop .wrap:has(.taalknop) { gap: .5rem; }
+  .kop .taalknop { margin-left: auto; }
+}
+@media (max-width: 400px) { .kop .wrap:has(.taalknop) .logo .woordmerk { height: 12px; } .kop .wrap:has(.taalknop) .logo { gap: .55rem; } }
+@media (max-width: 380px) { .kop .wrap:has(.taalknop) .logo .schild { height: 36px; } .kop .wrap:has(.taalknop) .logo .woordmerk { height: 10px; } .kop .wrap:has(.taalknop) .logo { gap: .45rem; } }
+
 
 /* ==========================================================================
    motion.css: de motion- en dieptelaag voor elke site.

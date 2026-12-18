@@ -619,3 +619,17 @@ fieldset.veld legend { margin-bottom: .55rem; }
 }
 .moment-tijd { white-space: nowrap; }
 @media (max-width: 640px) { .moment > span { padding-inline: .7rem; } .moment-tijd { font-size: .9rem; } }
+
+/* ---- taalknop NL | EN (homepage, altijd zichtbaar, ook op mobiel) ---- */
+.taalknop { display: inline-flex; align-items: center; flex: none; padding: 3px; border-radius: var(--pil, 999px); box-shadow: inset 0 0 0 1px var(--lijn-donker); font-weight: 700; font-size: .85rem; letter-spacing: .06em; }
+.taalknop a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 .5rem; border-radius: var(--pil, 999px); color: var(--dim-op-donker); }
+.taalknop a:hover { color: #fff; }
+.taalknop a[aria-current="page"] { background: var(--cta); color: var(--cta-tekst); }
+@media (max-width: 1100px) { .kop-in:has(.taalknop) { gap: 1rem; } .kop-in:has(.taalknop) .hoofdnav a { padding: 0 .6rem; } }
+@media (max-width: 860px) { .kop-in:has(.taalknop) { gap: .6rem; } }
+@media (max-width: 400px) { .kop-in:has(.taalknop) .logo-sub { display: none; } }
+/* tussen 861 en 1180 px past het volle menu niet naast de taalknop: dan het menuknopje, net als op mobiel */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .kop-in:has(.taalknop) .hoofdnav { display: none; }
+  .kop-in:has(.taalknop) .menuknop { display: block; }
+}

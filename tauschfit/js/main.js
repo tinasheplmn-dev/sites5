@@ -21,6 +21,7 @@
     draai();
   }
   /* ---------- Rooster: vandaag uitlichten + eerstvolgende les in de hero ---------- */
+  var EN = document.documentElement.lang === 'en'; /* Engelse homepage: en/index.html */
   var nu = new Date();
   var dag = nu.getDay();
   document.querySelectorAll('.dag[data-dag="' + dag + '"]').forEach(function (el) {
@@ -28,14 +29,14 @@
     var naam = el.querySelector('.dag-naam');
     if (naam && !naam.querySelector('small')) {
       var s = document.createElement('small');
-      s.textContent = 'Vandaag';
+      s.textContent = EN ? 'Today' : 'Vandaag';
       naam.appendChild(s);
     }
   });
   var chip = document.querySelector('[data-volgende-les]');
   var dagen = document.querySelectorAll('.dag[data-dag]');
   if (chip && dagen.length) {
-    var namen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    var namen = EN ? ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] : ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
     var minuten = nu.getHours() * 60 + nu.getMinutes();
     var gevonden = null;
     for (var stap = 0; stap < 7 && !gevonden; stap++) {
@@ -53,8 +54,8 @@
       }
     }
     if (gevonden) {
-      var wanneer = gevonden.stap === 0 ? 'Vandaag' : gevonden.stap === 1 ? 'Morgen' : namen[gevonden.d].charAt(0).toUpperCase() + namen[gevonden.d].slice(1);
-      chip.querySelector('span:last-child').textContent = 'Volgende les: ' + wanneer.toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + gevonden.tijd + ', ' + gevonden.naam.replace(' 13+', '').toLowerCase();
+      var wanneer = gevonden.stap === 0 ? (EN ? 'Today' : 'Vandaag') : gevonden.stap === 1 ? (EN ? 'Tomorrow' : 'Morgen') : namen[gevonden.d].charAt(0).toUpperCase() + namen[gevonden.d].slice(1);
+      chip.querySelector('span:last-child').textContent = (EN ? 'Next class: ' : 'Volgende les: ') + wanneer.toLowerCase().replace(/^./, function (c) { return c.toUpperCase(); }) + ' ' + (EN ? gevonden.tijd.replace('.', ':') : gevonden.tijd) + ', ' + gevonden.naam.replace(' 13+', '').toLowerCase();
     }
   }
 
@@ -68,18 +69,18 @@
     var perEl = kiezer.querySelector('[data-bon-per]');
     var winstEl = kiezer.querySelector('[data-bon-winst]');
     var lijstEl = kiezer.querySelector('[data-bon-lijst]');
-    var vink = '<svg class="ic ic-klein" aria-hidden="true"><use href="assets/iconen.svg#i-check"/></svg>';
+    var vink = '<svg class="ic ic-klein" aria-hidden="true"><use href="' + (EN ? '../' : '') + 'assets/iconen.svg#i-check"/></svg>';
     var lijst = function (regels) { lijstEl.innerHTML = regels.map(function (r) { return '<li>' + vink + r + '</li>'; }).join(''); };
-    var euro = function (v) { return '€' + (Math.abs(v - Math.round(v)) < .001 ? String(Math.round(v)) : v.toFixed(2).replace('.', ',')); };
+    var euro = function (v) { return '€' + (Math.abs(v - Math.round(v)) < .001 ? String(Math.round(v)) : (EN ? v.toFixed(2) : v.toFixed(2).replace('.', ','))); };
     var tel = function (el, doel) {
-      var start = parseFloat((el.textContent.match(/[\d,]+/) || ['0'])[0].replace(',', '.'));
+      var start = parseFloat((el.textContent.match(/[\d,.]+/) || ['0'])[0].replace(',', '.'));
       if (kalm || isNaN(start)) { el.textContent = euro(doel); return; }
       var t0 = null;
       var stapje = function (t) {
         if (!t0) t0 = t;
         var p = Math.min((t - t0) / 380, 1);
         var v = start + (doel - start) * (1 - Math.pow(1 - p, 3));
-        el.textContent = '€' + v.toFixed(2).replace('.', ',');
+        el.textContent = '€' + (EN ? v.toFixed(2) : v.toFixed(2).replace('.', ','));
         if (p < 1) requestAnimationFrame(stapje); else el.textContent = euro(doel);
       };
       requestAnimationFrame(stapje);
@@ -88,6 +89,13 @@
     var werkBij = function () {
       var k = kick.checked, f = fit.checked;
       winstEl.hidden = !(k && f);
+      if (EN) {
+        if (k && f) { naamEl.textContent = 'All-in-1 Combi'; tel(prijsEl, 46.5); perEl.textContent = 'per month'; lijst(['Unlimited group classes', 'Unlimited fitness, every day', 'Free trial class first']); }
+        else if (k) { naamEl.textContent = 'Kickboxing, pads and heavy bag'; tel(prijsEl, 30.5); perEl.textContent = 'per month'; lijst(['All group classes, unlimited', 'Kickboxing, pads and heavy bag', 'Free trial class first']); }
+        else if (f) { naamEl.textContent = 'Fitness'; tel(prijsEl, 25.5); perEl.textContent = 'per month'; lijst(['Train freely, every day', 'New equipment and a training plan', 'Free trial class first']); }
+        else { naamEl.textContent = 'Personal coaching'; tel(prijsEl, 60); perEl.textContent = 'per hour'; lijst(['One-to-one with Pascal', '2nd person €20 extra per hour', 'Focused on your goal']); }
+        return;
+      }
       if (k && f) {
         naamEl.textContent = 'Alles-in-1 Combi'; tel(prijsEl, 46.5); perEl.textContent = 'per maand';
         lijst(['Onbeperkt alle groepslessen', 'Onbeperkt fitness, elke dag', 'Gratis proefles vooraf']);
