@@ -230,9 +230,9 @@ a.chip:hover { border-color: var(--merk); }
 .cijfer > :last-child { margin-top: auto; }
 .cijfer .uitleg { order: 3; }
 
-/* 6 weken: een tijdlijn die van te koop naar verkocht vult */
+/* 7 weken: een tijdlijn die van te koop naar verkocht vult */
 .tijdlijn { order: 4; margin-top: auto; display: grid; gap: .55rem; }
-.weken { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.weken { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .weken i { height: 10px; background: var(--merk); border-radius: 1px; transform-origin: 0 50%; transition: transform .5s var(--vlot) calc(.25s + var(--n) * .13s), background .3s; }
 .weken i:last-child { background: var(--wit); }
 html.js:not(.klaar) .cijfers:not(.in) .weken i { transform: scaleX(0); }
